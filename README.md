@@ -59,3 +59,117 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## 作業 
+
+---
+
+## a. app1 專案定義了哪些命名空間 (namespace)，命名空間的基底目錄各為何？
+
+| 命名空間              | 基底目錄               |
+|----------------------|-----------------------|
+| `App`                | `app/`                |
+| `Database\Factories` | `database/factories/` |
+| `Database\Seeders`   | `database/seeders/`   |
+| `Tests`              | `tests/`              |
+
+
+---
+
+## b. app1 專案預定安裝那些必需 (require) 的套件 & 版本，以及開發過程必需 (require-dev) 的套件 & 版本
+
+### require
+```json
+"require": {
+    "php": "^8.2",
+    "laravel/framework": "^11.0",
+    "guzzlehttp/guzzle": "^7.8"
+}
+```
+
+### require-dev
+```json
+"require-dev": {
+    "laravel/pint": "^1.0",
+    "phpunit/phpunit": "^10.0",
+    "fakerphp/faker": "^1.9.1"
+}
+```
+
+---
+
+## c. 請試著找出 `laravel/framework` 及 `guzzlehttp/guzzle` 兩個套件在 app1 專案當中的位置
+
+- `laravel/framework` → `vendor/laravel/framework/`  
+- `guzzlehttp/guzzle` → `vendor/guzzlehttp/guzzle/`
+
+---
+
+## d. 在 `composer.lock` 檔案當中 `packages` 區域，找出以下資訊：
+
+### (1) laravel/framework
+- **實際安裝版本**：`v11.1.0`  
+- **原始碼/網站 URL**：`https://github.com/laravel/framework`  
+- **相依套件**：
+  - `psr/container`
+  - `psr/log`
+  - `symfony/console`
+  - `symfony/http-foundation`
+  - `symfony/routing`
+  - `symfony/var-dumper`
+  - ...（略）
+
+### (2) guzzlehttp/guzzle
+- **實際安裝版本**：`7.8.1`  
+- **原始碼/網站 URL**：`https://github.com/guzzle/guzzle`  
+- **相依套件**：
+  - `guzzlehttp/promises`
+  - `guzzlehttp/psr7`
+  - `psr/http-client`
+
+---
+
+## e. laravel/framework 與 guzzlehttp/guzzle 兩個套件定義的命名空間 (namespace) 與基底目錄
+
+| 套件名稱             | 命名空間       |基底目錄                                    |
+|---------------------|---------------|--------------------------------------------|
+| `laravel/framework` | `Illuminate\` | `vendor/laravel/framework/src/Illuminate/` |
+| `guzzlehttp/guzzle` | `GuzzleHttp\` | `vendor/guzzlehttp/guzzle/src/`            |
+
+---
+
+## f. `AppServiceProvider` 類別的命名空間
+
+- **檔案位置**：`app/Providers/AppServiceProvider.php`  
+- **命名空間**：
+  ```php
+  namespace App\Providers;
+  ```
+
+---
+
+## g. Controller 類別使用 (use) 了哪些其他命名空間的類別？
+
+`app/Http/Controllers/Controller.php` 內容如下：
+
+```php
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Foundation\Validation\ValidatesRequests;
+use Illuminate\Routing\Controller as BaseController;
+```
+
+### 說明：
+
+| 使用類別                                                | 來源套件             | 位置                                                                                    |
+|--------------------------------------------------------|---------------------|-----------------------------------------------------------------------------------------|
+| `Illuminate\Foundation\Auth\Access\AuthorizesRequests` | `laravel/framework` | `vendor/laravel/framework/src/Illuminate/Foundation/Auth/Access/AuthorizesRequests.php` |
+| `Illuminate\Foundation\Validation\ValidatesRequests`   | `laravel/framework` | `vendor/laravel/framework/src/Illuminate/Foundation/Validation/ValidatesRequests.php`   |
+| `Illuminate\Routing\Controller`                        | `laravel/framework`  | `vendor/laravel/framework/src/Illuminate/Routing/Controller.php`                       |
+
+---
+
+
